@@ -1,0 +1,65 @@
+.lobby-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  gap: 1.5rem;
+}
+
+.lobby-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.lobby-header h1 {
+  margin: 0;
+}
+
+.user-info {
+  text-align: center;
+}
+
+.user-info .username {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.user-info .elo {
+  color: #888;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.btn-large {
+  padding: 0.8rem 2.5rem;
+  font-size: 1.2rem;
+}
+
+.btn-cancel {
+  background-color: #ff4444;
+  color: white;
+}
+
+.btn-cancel:hover {
+  border-color: #ff6666;
+}
+
+.searching-text {
+  color: #888;
+  font-style: italic;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.btn-small {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+}
+

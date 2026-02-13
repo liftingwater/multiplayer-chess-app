@@ -1,4 +1,5 @@
 const express = require('express');
+const http = require('http');
 const session = require('express-session');
 const cors = require('cors');
 const path = require('path');
@@ -10,8 +11,10 @@ const db = require('./db');
 const SqliteStore = require('better-sqlite3-session-store')(session);
 
 const authRoutes = require('./routes/auth');
+const { initSocket } = require('./socket');
 
 const app = express();
+const server = http.createServer(app);
 const PORT = process.env.PORT || 3001;
 
 // Middleware
@@ -22,7 +25,7 @@ app.use(cors({
   credentials: true,
 }));
 
-app.use(session({
+const sessionMiddleware = session({
   store: new SqliteStore({
     client: db,
     expired: {
@@ -39,7 +42,9 @@ app.use(session({
     maxAge: 24 * 60 * 60 * 1000, // 24 hours
     sameSite: 'lax',
   },
-}));
+});
+
+app.use(sessionMiddleware);
 
 // Routes
 app.use('/api/auth', authRoutes);
@@ -49,8 +54,11 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
+// Initialize Socket.IO with shared session middleware
+initSocket(server, sessionMiddleware);
+
 // Start server
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`Chess server running on http://localhost:${PORT}`);
 });
 
