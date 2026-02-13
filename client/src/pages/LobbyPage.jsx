@@ -34,8 +34,9 @@ function LobbyPage() {
     const socket = io(API_BASE, { withCredentials: true });
     socketRef.current = socket;
 
-    socket.on('game_found', (data) => {
+    socket.on('game_start', (data) => {
       setFinding(false);
+      sessionStorage.setItem('gameInfo', JSON.stringify(data));
       navigate(`/game/${data.gameId}`);
     });
 
